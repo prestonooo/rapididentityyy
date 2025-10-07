@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>rapididentity</title>
+<style>
+:root{color-scheme:dark}
+body{
+  margin:0;height:100vh;display:grid;place-items:center;
+  background:#0d1117 url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABAgEAtC95YwAAAABJRU5ErkJggg==') repeat;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff
+}
+.card{
+  width:min(600px,90vw);padding:28px;border-radius:16px;
+  background:rgba(255,255,255,0.04);box-shadow:0 8px 30px rgba(0,0,0,.6);
+  text-align:center
+}
+h1{margin:0 0 18px;font-size:2rem}
+form{display:flex;gap:.5rem}
+input{
+  flex:1;padding:12px 14px;border:none;border-radius:10px;
+  background:rgba(255,255,255,.1);color:#fff;font-size:1rem
+}
+button{
+  padding:12px 16px;border:none;border-radius:10px;
+  background:#1f6feb;color:#fff;font-weight:600;cursor:pointer
+}
+button:hover{background:#388bfd}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome to rapididentity</h1>
+    <form id="f">
+      <input id="url" placeholder="Enter a website or search term" autofocus />
+      <button>Go</button>
+    </form>
+  </div>
+  <script>
+    const form=document.getElementById('f');
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      let v=document.getElementById('url').value.trim();
+      if(!v)return;
+      if(!/^https?:\/\//i.test(v))v='https://'+v;
+      // open directly in same tab
+      location.href=v;
+    });
+  </script>
+</body>
+</html>
